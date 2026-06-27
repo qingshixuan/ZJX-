@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 汽车销售经营分析 Agent
 
-## Getting Started
+这是一个面向汽车服务/汽车销售场景的经营分析 Demo。  
+老板上传标准化销售线索表格后，可以直接通过对话查看：
 
-First, run the development server:
+- 当前经营情况
+- 哪个区域 / 渠道 / 门店 / 岗位表现最好或最差
+- 为什么成交下滑
+- 下一步应该优先抓什么动作
+
+## 第一版能力
+
+当前版本已经支持：
+
+- 上传 `Excel` 标准模板
+- 字段自动识别与数据适配报告
+- 核心漏斗指标计算
+- 时间趋势与环比分析
+- 漏斗卡点识别
+- 多维归因与问题贡献榜
+- 区域 / 渠道 / 门店 / 岗位下钻
+- 多轮上下文问答
+- 老板视角的问答输出
+
+### 当前内置指标
+
+- 线索总量
+- 净有效线索量
+- 高价值线索占比
+- 24H 首次接通率
+- 2日接通率
+- 72H 加微转化率
+- SLA 跟进及时率
+- 到店量 / 到店率
+- 试驾率
+- 成交量 / 成交率
+- 战败量 / 战败率
+- 超48小时未跟进占比
+- 战败原因 Top 3
+
+## 技术栈
+
+- 前端：`Next.js 16` + `TypeScript` + `Tailwind CSS`
+- 后端：`FastAPI`
+- 分析：`Pandas` + `DuckDB`
+
+## 最简单启动方式
+
+如果你在 Windows 上本地演示，推荐直接使用根目录脚本：
+
+### 第一次运行
+
+双击或执行：
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+install-demo.bat
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+它会自动：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- 安装前端依赖
+- 安装后端依赖
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 之后每次启动
 
-## Learn More
+双击或执行：
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+start-demo.bat
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+它会自动：
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- 启动后端
+- 启动前端
+- 自动打开浏览器到 `http://127.0.0.1:3000`
 
-## Deploy on Vercel
+### 关闭服务
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+双击或执行：
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+stop-demo.bat
+```
+
+## 手动启动方式
+
+### 1. 启动后端
+
+```bash
+cd backend
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+### 2. 启动前端
+
+```bash
+cd ..
+npx next dev --hostname 127.0.0.1 --port 3000
+```
+
+打开 `http://127.0.0.1:3000` 即可查看页面。
